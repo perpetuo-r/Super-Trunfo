@@ -1,9 +1,23 @@
 import random
+from flask_sqlalchemy import SQLAlchemy
 
 from flask import Flask, redirect, render_template, request
  
 app = Flask(__name__)
+app.config["SQLALCHEMY_DATABASE_URI"] = 'sqlite:///strunfo.db'
+db = SQLAlchemy(app)
+class Card(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    nome = db.Column(db.String(100), nullable=False)
+    img = db.Column(db.String(100), nullable=False)
+    raridade = db.Column(db.String(20), nullable=False)
+    força = db.Column(db.Integer, nullable=False)
+    habilidades_poderes = db.Column(db.Integer, nullable=False)
+    defesa_vida = db.Column(db.Integer, nullable=False)
+    velocidade = db.Column(db.Integer, nullable=False)
 
+    def __repr__(self):
+        return f"<Card {self.id}: {self.nome}>"
 cartas = {
     "Jotaro" : {
                     "nome" : "Jotaro Kujo",
@@ -36,7 +50,18 @@ cartas = {
 
 }
 
-
+with app.app_context():
+    db.create_all()
+    if Card.query.count() == 0:
+        for carta in cartas.values():
+            nova = Card(nome=carta["nome"], img=carta["img"],
+                raridade=carta["raridade"],
+                força=carta["força"],
+                habilidades_poderes=carta["habilidades_poderes"],
+                defesa_vida=carta["defesa_vida"],
+                velocidade=carta["velocidade"])
+            db.session.add(nova)
+        db.session.commit()
 
 @app.route("/")
 def index():

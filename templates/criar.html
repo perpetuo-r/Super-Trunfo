@@ -1,3 +1,8 @@
+<link rel="stylesheet" href="static/css/style.css">
+<body>
+
+    <h1>Crie sua própria carta!</h1>
+</body>
 <form class="formulario" action="/carta_criada" method="post">
     <label for="nome">Nome da carta</label>
     <input type="text" name="nome" id="nome" placeholder="Ex.: Gato Surpreso" required>
@@ -19,13 +24,13 @@
     <label for="Força">Força (0 a 100)</label>
     <input type="number" name="força" id="força" min="0" max="100" required>
 
-    <label for="Poderes">Poderes (0 a 100)</label>
-    <input type="number" name="habilidades/poderes" id="habilidades/poderes" min="0" max="100" required>
+    <label for="Habilidades_Poderes">Habilidades_Poderes (0 a 100)</label>
+    <input type="number" name="habilidades_poderes" id="habilidades_poderes" min="0" max="100" required>
 
-    <label for="defesa/vida">Defesa/vida (0 a 100)</label>
-    <input type="number" name="defesa/vida" id="defesa/vida" min="0" max="100" required>
+    <label for="Defesa_Vida">Defesa_Vida (0 a 100)</label>
+    <input type="number" name="defesa_vida" id="defesa_vida" min="0" max="100" required>
 
-    <label for="velocidade">Velocidade (0 a 100)</label>
+    <label for="Velocidade">Velocidade (0 a 100)</label>
     <input type="number" name="velocidade" id="velocidade" min="0" max="100" required>
 
     <button type="submit">Criar carta</button>
