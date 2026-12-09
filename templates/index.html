@@ -17,55 +17,28 @@
         </p>
         
     <div class="colecao">
-        <div class="carta epica">
-            <h2> Jotaro Kujo</h2>
-            <img src="./static/images/jotaro.jpg"
-                alt="https://www.pinterest.com/h_underscore/jotaro-kujo/"
-                width="300">
-            
-            <p class = "raridade">raridade: epica</p>
-
-            <ul class = "atributos">
-                <li>força: 90</li>
-                <li>habilidades_poderes: 85</li>
-                <li>defesa_vida : 80</li>
-                <li>velocidade: 40</li>
-            </ul>
-            <a class="botaoduelar" href="/duelo/Jotaro">Duelar</a>
-        </div> 
-
-        <div class = "carta lendaria">
-            <h2> Dio Brando</h2>
-            <img src="./static/images/dio.jpeg"
-                alt="https://www.pinterest.com/pin/40813940368343327/"
-                width="300">
-            
-            <p class = "raridade">raridade: lendaria</p>
-
-            <ul class = "atributos">
-                <li>força: 60</li>
-                <li>habilidades_poderes: 95</li>
-                <li>defesa_vida : 60</li>
-                <li>velocidade: 80</li>
-            </ul>               
-            <a class="botaoduelar" href="/duelo/Dio">Duelar</a>
-        </div>
-        
-        <div class = "carta rara">
-            <h2> Joseph Joestar</h2>
-            <img src="static/images/joseph.jpeg"
-                alt="https://www.pinterest.com/pin/40813940368343327/"
-                width="300">         
-            
-            <p class = "raridade">raridade: rara</p>
-
-            <ul class = "atributos">
-                <li>força: 65</li>
-                <li>habilidades_poderes: 95</li>
-                <li>defesa_vida : 80</li>
-                <li>velocidade: 60</li>   
-            </ul>            
-            <a class="botaoduelar" href="/duelo/Joseph">Duelar    </a>            
+        {% for carta in cartas %}
+            <div class="carta {{ carta ['raridade'] }}">
+                <h2>{{ carta['nome'] }}</h2>
+                <img src="/static/images/{{ carta['img'] }}" alt="{{ carta['nome'] }}">
+                <p class="raridade">{{ carta['raridade'] }}
+                    {%if carta['raridade'] == 'lendaria' %}
+                        Lendária
+                    {% elif carta['raridade'] == 'epica' %}
+                        Épica
+                    {% elif carta['raridade'] == 'rara' %}
+                        Rara
+                    {% endif %}
+                </p>
+                <ul>
+                    <li>Força: {{ carta['força'] }}</li>
+                    <li>Habilidades_Poderes: {{ carta['habilidades_poderes'] }}</li>
+                    <li>Defesa_Vida: {{ carta['defesa_vida'] }}</li>
+                    <li>Velocidade: {{ carta['velocidade'] }}</li>
+                </ul>
+                <a class="botaoduelar" href="/duelo/{{ carta['id'] }}">Duelar com ela</a>
+            </div>
+        {% endfor %}
     </div>
     </body>
 </html>
